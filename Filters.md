@@ -24,3 +24,20 @@ public class CustomFilter : ICallExecuteFilter, ICallExceptionFilter
    }   
 }
 ``` 
+
+### Attributes
+
+Sometimes it's easier to apply filters using attributes. They can be applied at the method, class, or assembly level.
+
+```C#
+public class CustomFilterAttribute : RpcFilterAttribute
+{
+  public CustomFilterAttribute() : base(typeof(CustomFilter)) { }  
+}
+
+public class SomeService
+{
+  [CustomFilter]
+  public int SomeMethod() => 1;
+}
+```
